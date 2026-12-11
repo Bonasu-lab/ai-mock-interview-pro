@@ -73,9 +73,9 @@ const roleTemplates: any = {
   'HR Manager': ["Recruit funnel?","Retention?","Attrition code","Perf review?","Conflict?","Culture?","Labor law?","Strength HR?","5yr HR?","D&I?"],
 }
 
-Object.keys(roleTemplates).forEach(role=>{
+Object.keys(roleTemplates).forEach((role: string)=>{
   if(!QA_DATA[role]){
-    QA_DATA[role] = roleTemplates[role].map((q)=>{
+    QA_DATA[role] = roleTemplates[role].map((q: any)=>{
       const isCode = q.toLowerCase().includes('code')
       return { q: q, correct: `${role} expert answer for ${q}.`, explain: `${role} STAR numbers.`, type: isCode?'code':'text', lang:'javascript', starter: isCode? `// ${role} - ${q}\nfunction solution(){\n return true\n}` : '' }
     })
@@ -224,7 +224,6 @@ export default function InterviewPage(){
     return matchSearch && m?.cat===activeCat
   })
 
-  // SAME PAGE AS YOUR SCREENSHOT - NO CHANGE
   if(step==='select'){
     return(
       <div className="min-h-screen bg-[#05040a] text-white relative overflow-hidden">
@@ -336,7 +335,6 @@ export default function InterviewPage(){
     )
   }
 
-  // NEW UNIQUE AI QUESTION DESIGN - TOTALLY DIFFERENT
   const qData = questions[currentQ]
   const isCode = qData?.type==='code'
   const currentMeta = ROLE_META[role] || {accent:'#8b5cf6', icon:'💻'}
@@ -344,10 +342,8 @@ export default function InterviewPage(){
 
   return(
     <div className="min-h-screen bg-[#05040a] text-white flex flex-col relative overflow-hidden">
-      {/* BACKGROUND ORB */}
       <div className="absolute top-[-20%] left-[30%] w-[800px] h-[500px] rounded-full blur-[120px] pointer-events-none" style={{background:`radial-gradient(ellipse, ${currentMeta.accent}18, transparent 70%)`}} />
 
-      {/* TOP BAR */}
       <div className="relative z-10 h-[56px] px-5 bg-[#0a0a10]/80 backdrop-blur-2xl border-b border-white/[0.06] flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button onClick={()=>{if(streamRef.current) streamRef.current.getTracks().forEach(t=>t.stop()); setStep('select')}} className="w-8 h-8 rounded-full bg-white/[0.06] border border-white/[0.08] flex items-center justify-center hover:bg-white/[0.1]">←</button>
@@ -372,16 +368,12 @@ export default function InterviewPage(){
 
       <div className="flex-1 max-w-[1600px] mx-auto w-full p-4 md:p-6 grid grid-cols-12 gap-5 relative z-10">
 
-        {/* LEFT - UNIQUE AI INTERVIEWER */}
         <div className="col-span-12 lg:col-span-8 flex flex-col gap-4">
 
-          {/* AI INTERVIEWER CARD - TOTALLY NEW DESIGN */}
           <div className="relative rounded-[24px] border bg-gradient-to-b from-[#151425] to-[#0e0d14] overflow-hidden" style={{borderColor:`${currentMeta.accent}25`}}>
-            {/* Top glow */}
             <div className="absolute top-0 left-0 right-0 h-px" style={{background:`linear-gradient(90deg, transparent, ${currentMeta.accent}80, transparent)`}} />
 
             <div className="p-5 md:p-6 flex gap-5">
-              {/* AI AVATAR ORB - UNIQUE */}
               <div className="hidden md:flex flex-col items-center gap-3 shrink-0">
                 <div className="relative w-[72px] h-[72px]">
                   <div className="absolute inset-0 rounded-full blur-[20px] animate-pulse" style={{background:`${currentMeta.accent}40`}}></div>
@@ -399,13 +391,11 @@ export default function InterviewPage(){
                     <span className="text-[8px] font-bold text-[#22c55e] tracking-widest">SPEAKING</span>
                   </div>
                 </div>
-                {/* VOICE WAVE - UNIQUE */}
                 <div className="flex items-center gap-0.5 h-6">
-                  {[0.3,0.8,0.4,1,0.6,0.9,0.5].map((h,i)=><div key={i} className="w-0.5 rounded-full animate-pulse" style={{height:`${8+h*16}px`, background:currentMeta.accent, animationDelay:`${i*80}ms`, animationDuration:'600ms'}}></div>)}
+                  {[0.3,0.8,0.4,1,0.6,0.9,0.5].map((h: number,i: number)=><div key={i} className="w-0.5 rounded-full animate-pulse" style={{height:`${8+h*16}px`, background:currentMeta.accent, animationDelay:`${i*80}ms`, animationDuration:'600ms'}}></div>)}
                 </div>
               </div>
 
-              {/* QUESTION CONTENT - CHAT BUBBLE STYLE */}
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-3">
                   <div className="md:hidden w-6 h-6 rounded-full flex items-center justify-center text-[10px]" style={{background:currentMeta.accent}}>✨</div>
@@ -482,7 +472,6 @@ export default function InterviewPage(){
           )}
         </div>
 
-        {/* RIGHT - KEEP SAME MODEL */}
         <div className="col-span-12 lg:col-span-4 flex flex-col gap-4">
           <div className="bg-[#12111c] border border-white/[0.06] rounded-[18px] p-4">
             <div className="flex justify-between items-center">
@@ -490,7 +479,7 @@ export default function InterviewPage(){
               <div className="text-[10px] font-bold bg-white/[0.06] border border-white/[0.05] px-2 py-1 rounded-full">{currentQ+1}/10 • {progressPercent.toFixed(0)}%</div>
             </div>
             <div className="mt-3 flex gap-1">
-              {Array.from({length:10}).map((_,i)=><div key={i} className={`flex-1 h-1.5 rounded-full transition-all ${i<currentQ?'bg-[#22c55e]':i===currentQ?'animate-pulse':''}`} style={i===currentQ? {background:currentMeta.accent, boxShadow:`0 0 10px ${currentMeta.accent}80`} : i<currentQ? {} : {background:'rgba(255,255,255,0.08)'}}></div>)}
+              {Array.from({length:10}).map((_: any,i: number)=><div key={i} className={`flex-1 h-1.5 rounded-full transition-all ${i<currentQ?'bg-[#22c55e]':i===currentQ?'animate-pulse':''}`} style={i===currentQ? {background:currentMeta.accent, boxShadow:`0 0 10px ${currentMeta.accent}80`} : i<currentQ? {} : {background:'rgba(255,255,255,0.08)'}}></div>)}
             </div>
             <div className="mt-3 flex justify-between text-[10px] text-white/30"><span>Confidence {confidence.toFixed(0)}%</span><span>Eye {eyeContact.toFixed(0)}%</span></div>
           </div>
